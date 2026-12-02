@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile | DA College</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f4f9;
+            color: #263445;
+        }
+
+        h1 {
+            font-size: 34px;
+        }
+
+        h2 {
+            color: #183b62;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #e6ad4c;
+            padding-bottom: 8px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        header {
+            background: linear-gradient(135deg,
+                        #17365c, #367ca5);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header p {
+            color: #e1efff;
+        }
+        .profile-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .profile-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .profile-intro {
+            text-align: center;
+            background: linear-gradient(120deg,
+                        #dceeff, #ffffff);
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .student-name {
+            color: #17365c;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .student-role {
+            color: #347da7;
+            font-size: 17px;
+        }
+
+        #student-details {
+            border-left: 6px solid #367ca5;
+        }
+
+        #student-details p {
+            padding: 7px;
+        }
+
+        #student-details strong {
+            color: #17365c;
+        }
+
+        .skills h3,
+        .achievements h3 {
+            color: #286a96;
+            margin-bottom: 12px;
+        }
+
+        .skills li,
+        .achievements li {
+            margin: 10px 0;
+            padding: 9px;
+            background-color: #edf4fc;
+            border-radius: 5px;
+        }
+        input[type="email"] {
+            border: 2px solid #367ca5;
+            background-color: #f4f9ff;
+        }
+
+        input[required] {
+            border-left: 5px solid #e6ad4c;
+        }
+
+        .education table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .education th,
+        .education td {
+            padding: 13px;
+            border: 1px solid #ccd8e5;
+            text-align: left;
+        }
+
+        .education th {
+            background-color: #17365c;
+            color: white;
+        }
+
+        .education tbody tr:nth-child(even) {
+            background-color: #edf4fc;
+        }
+        a {
+            color: #1b6396;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #e18d21;
+            text-decoration: underline;
+        }
+
+        button:hover {
+            background-color: #367ca5;
+        }
+
+        p {
+            color: #555555;
+        }
+
+        .special-text {
+            color: #198754;
+        }
+
+        #unique-text {
+            color: #c0392b;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #17365c;
+            color: white;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 12px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdcbd9;
+            border-radius: 5px;
+            margin-top: 5px;
+            font: inherit;
+        }
+        }
+
+
+        footer {
+            background-color: #102744;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <header>
+
+        <h1>🎓 Student Profile</h1>
+
+        <p>DA College | Department of Computer Science</p>
+
+        <p>Learning Today, Leading Tomorrow</p>
+
+    </header>
+
+
+    <main class="profile-container">
+
+
+        <section class="profile-card profile-intro">
+
+            <img
+                src="https://th.bing.com/th/id/OIP.D_VvorC7Ni3_PVjZgNpXNgHaJ3?w=150&h=200&c=7&r=0&o=7&pid=1.7&rm=3"
+                alt="Student profile placeholder"
+                class="profile-image">
+
+            <h2 class="student-name">
+                Dalisha Arora
+            </h2>
+
+            <p class="student-role">
+                B.Tech Computer Science Engineering Student
+            </p>
+
+            <p>
+                Passionate about technology, programming,
+                creativity, and continuous learning.
+            </p>
+
+            <a href="#contact" class="btn">
+                Contact Me
+            </a>
+
+        </section>
+
+
+        <section class="profile-card"
+                 id="student-details">
+
+            <h2>Personal Information</h2>
+
+            <p>
+                <strong>Name:</strong>
+                Dalisha Arora
+            </p>
+
+            <p>
+                <strong>Roll Number:</strong>
+                2610990052
+            </p>
+
+            <p>
+                <strong>Course:</strong>
+                B.Tech Computer Science
+            </p>
+
+            <p>
+                <strong>Semester:</strong>
+                First Semester
+            </p>
+
+            <p>
+                <strong>University:</strong>
+                Chitkara University
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                Punjab, India
+            </p>
+
+        </section>
+
+
+        <section class="profile-card">
+
+            <h2>About Me</h2>
+
+            <p>
+                Hello! I am a college student interested
+                in learning new technologies and developing
+                my technical knowledge.
+            </p>
+
+            <p>
+                I enjoy exploring programming, web development,
+                problem-solving, and creative projects.
+                My goal is to become a skilled professional
+                in the technology industry.
+            </p>
+
+        </section>
+
+        <section class="profile-card education">
+
+            <h2>Educational Qualifications</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Qualification</th>
+                        <th>Institution</th>
+                        <th>Year</th>
+                        <th>Percentage</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Class 10</td>
+                        <td>Sacred Heart School</td>
+                        <td>2024</td>
+                        <td>90%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Class 12</td>
+                        <td>Roop Vatika School</td>
+                        <td>2026</td>
+                        <td>81%</td>
+                    </tr>
+
+                    <tr>
+                        <td>B.Tech</td>
+                        <td>Chitkara University</td>
+                        <td>2026-2030</td>
+                        <td>Ongoing</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <section class="profile-card skills">
+
+            <h2>Technical Skills</h2>
+
+            <h3>Programming Languages</h3>
+
+            <ul>
+
+                <li>C Programming</li>
+
+                <li>HTML5</li>
+
+                <li>CSS</li>
+
+                <li>Python Basics</li>
+
+            </ul>
+
+            <h3>Other Skills</h3>
+
+            <ul>
+
+                <li>Communication</li>
+
+                <li>Problem Solving</li>
+
+                <li>Teamwork</li>
+
+                <li>Creative Thinking</li>
+
+            </ul>
+
+        </section>
+
+
+        <section class="profile-card" id="contact">
+
+            <h2>Contact Me</h2>
+
+            <p>
+                Fill out the form below to get in touch.
+            </p>
+
+            <form class="contact-form"
+                  action="#"
+                  method="get">
+
+                <label for="name">
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required>
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+
+                <label for="message">
+                    Your Message
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    placeholder="Write your message here"
+                    required></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+
+                <button type="reset" class="btn">
+                    Reset
+                </button>
+
+            </form>
+
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>
+            © 2026 DA College. All Rights Reserved.
+        </p>
+
+        <p>
+            <a href="#home" style="color: #ffd778;">
+                Back to Top ↑
+            </a>
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

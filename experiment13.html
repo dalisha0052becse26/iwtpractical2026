@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ARORA Technologies Visiting Card</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9edf5;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+
+        .visiting-card {
+
+            width: 550px;
+            height: 320px;
+
+            background: linear-gradient(
+                135deg,
+                #101b35,
+                #172e55,
+                #071426
+            );
+
+            margin: 20px;
+
+            padding: 30px;
+
+            border: 3px solid #20b9e9;
+
+            border-radius: 18px;
+
+            box-sizing: border-box;
+
+            box-shadow: 0 12px 30px
+                        rgba(0, 0, 0, 0.25);
+
+            color: white;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        .company-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+        }
+
+        .logo {
+
+            width: 65px;
+            height: 65px;
+
+            background: linear-gradient(
+                135deg,
+                #20b9e9,
+                #1767c5
+            );
+
+            border: 2px solid white;
+
+            border-radius: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 27px;
+
+            font-weight: bold;
+
+            color: white;
+
+        }
+
+        .company-name h1 {
+
+            font-size: 28px;
+
+            letter-spacing: 3px;
+
+            color: #ffffff;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .company-name p {
+
+            font-size: 11px;
+
+            color: #20b9e9;
+
+            letter-spacing: 3px;
+
+        }
+
+
+        .divider {
+
+            width: 100%;
+
+            height: 2px;
+
+            background: linear-gradient(
+                to right,
+                #20b9e9,
+                transparent
+            );
+
+            margin-bottom: 20px;
+
+        }
+
+        .person-name {
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            color: white;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .designation {
+
+            font-size: 14px;
+
+            color: #20b9e9;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 18px;
+
+        }
+
+        .contact-details {
+
+            border-left: 3px solid #20b9e9;
+
+            padding-left: 15px;
+
+        }
+
+
+        .contact-details p {
+
+            font-size: 13px;
+
+            color: #e0e9f7;
+
+            margin: 7px 0;
+
+        }
+
+
+        .website {
+
+            position: absolute;
+
+            bottom: 20px;
+
+            right: 30px;
+
+            color: #20b9e9;
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        @media (max-width: 580px) {
+
+            .visiting-card {
+
+                width: 100%;
+
+                max-width: 550px;
+
+                height: auto;
+
+                min-height: 320px;
+
+                padding: 22px;
+
+                margin: 5px;
+
+            }
+
+            .company-name h1 {
+                font-size: 22px;
+            }
+
+            .person-name {
+                font-size: 20px;
+            }
+
+            .website {
+                position: static;
+                text-align: right;
+                margin-top: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="visiting-card">
+
+        <div class="company-header">
+
+
+            <div class="logo">
+
+                A
+
+            </div>
+
+
+            <div class="company-name">
+
+                <h1>ARORA</h1>
+
+                <p>TECHNOLOGIES</p>
+
+            </div>
+
+
+        </div>
+
+        <div class="divider"></div>
+
+
+        <!-- EMPLOYEE DETAILS -->
+
+        <h2 class="person-name">
+
+          DALISHA ARORA
+
+        </h2>
+
+
+        <p class="designation">
+
+            CHIEF TECHNOLOGY OFFICER
+
+        </p>
+        <div class="contact-details">
+
+            <p>☎  +91 77194 60818</p>
+
+            <p>✉  dalisha@aoratech.com</p>
+
+            <p>⌖  Ludhiana, India</p>
+
+        </div>
+
+        <div class="website">
+
+            www.aroratech.com
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

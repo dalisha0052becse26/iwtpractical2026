@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Registration</title>
+</head>
+
+<body style="background-color:ghostwhite;">
+
+<center>
+
+<h1>📝 Student Registration Form</h1>
+
+<p>Please enter your details carefully.</p>
+
+<hr width="70%">
+
+<form action="#" method="post">
+
+
+
+<label for="name">Full Name:</label>
+        <input type="text"
+               id="name"
+               name="name"
+               required
+               minlength="3"
+               maxlength="30"
+               placeholder="Enter your name"><br><br>
+
+
+            
+    <label for="email">Email:</label>
+        <input type="email"
+               id="email"
+               name="email"
+               required
+               placeholder="example@gmail.com"><br><br>
+
+
+<label for="password">Password:</label>
+        <input type="password"
+               id="password"
+               name="password"
+               required
+               minlength="8"
+               maxlength="20"
+               placeholder="Minimum 8 characters"><br><br>
+
+
+   <label for="age">Age:</label>
+        <input type="number"
+               id="age"
+               name="age"
+               min="17"
+               max="30"
+               required><br><br>
+
+
+    <label for="phone">Mobile Number:</label>
+        <input type="tel"
+               id="phone"
+               name="phone"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required
+               placeholder="10 digit number"><br><br>
+
+
+  <label for="course">Course:</label>
+        <select id="course" name="course" required>
+            <option value="">Select Course</option>
+            <option value="cse">Computer Science</option>
+            <option value="ece">Electronics</option>
+            <option value="me">Mechanical</option>
+            <option value="civil">Civil</option>
+        </select><br><br>
+  
+
+        <label for="gender">Gender</label>
+        <input type="radio" name="gender" value="male" required>
+        Male
+        <input type="radio" name="gender" value="female">
+        Female
+        <input type="radio" name="gender" value="other">
+        Other<br><br>
+
+   
+        <label for="skill">Skills</label>
+        <input type="checkbox" name="skill" value="c"> C
+        <input type="checkbox" name="skill" value="python"> Python
+        <input type="checkbox" name="skill" value="html"> HTML<br><br>
+    
+
+        <label for="message">About Yourself:</label>
+        <textarea id="message"
+                  name="message"
+                  rows="5"
+                  cols="30"
+                  minlength="20"
+                  maxlength="200"
+                  required
+                  placeholder="Write something about yourself">
+        </textarea><br><br>
+  
+
+        
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
+
+</form>
+
+</center>
+
+</body>
+</html>

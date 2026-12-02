@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Portal | College Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f4f9;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+
+
+        header {
+            background: linear-gradient(120deg, #142b52, #28669b);
+            color: white;
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 27px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .profile {
+            background-color: white;
+            color: #142b52;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        nav {
+            background-color: #0c1e38;
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            padding: 9px 17px;
+            margin: 3px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background-color: #347eb5;
+            outline: 2px solid white;
+        }
+
+       
+
+        .container {
+            width: 94%;
+            max-width: 1350px;
+            margin: 25px auto;
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        
+
+        aside {
+            background-color: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        aside h3 {
+            color: #142b52;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e4aa43;
+            padding-bottom: 10px;
+        }
+
+        aside a {
+            display: block;
+            color: #334b68;
+            text-decoration: none;
+            padding: 11px;
+            margin-bottom: 7px;
+            border-radius: 6px;
+        }
+
+        aside a:hover,
+        aside a:focus {
+            background-color: #e5f0fc;
+            color: #145b91;
+            outline: 2px solid #347eb5;
+        }
+
+        section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            scroll-margin-top: 80px;
+        }
+
+        section h2 {
+            color: #142b52;
+            border-bottom: 3px solid #e4aa43;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #28669b;
+            margin-bottom: 10px;
+        }
+
+       
+
+        .welcome {
+            background: linear-gradient(120deg, #dceeff, #ffffff);
+            padding: 35px;
+        }
+
+        .welcome h2 {
+            border: none;
+            font-size: 29px;
+        }
+
+        .welcome p {
+            margin-bottom: 15px;
+        }
+
+        
+        .btn {
+            display: inline-block;
+            background-color: #1e568a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 5px 5px 5px 0;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            background-color: #347eb5;
+            outline: 2px solid #e4aa43;
+        }
+
+        .green {
+            background-color: #198754;
+        }
+
+        .orange {
+            background-color: #d88924;
+        }
+
+        
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            padding: 22px;
+            border-radius: 9px;
+            background-color: #edf4fc;
+            border-left: 5px solid #28669b;
+        }
+
+        .card strong {
+            display: block;
+            font-size: 28px;
+            color: #142b52;
+        }
+
+        .card p {
+            font-size: 14px;
+        }
+
+       
+        .announcement {
+            background-color: #fff5df;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 5px solid #e4aa43;
+            border-radius: 5px;
+        }
+
+        .announcement p {
+            margin-top: 5px;
+        }
+
+        /* Table */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #d4deea;
+            padding: 13px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #142b52;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #edf4fc;
+        }
+
+       
+
+        .status {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        
+
+        form label {
+            display: block;
+            font-weight: bold;
+            margin-top: 13px;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #c5d0df;
+            border-radius: 5px;
+            font: inherit;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            outline: 2px solid #347eb5;
+        }
+
+       
+
+        .feedback {
+            background-color: #e4f5eb;
+            color: #176b3b;
+            padding: 14px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        
+
+        footer {
+            background-color: #0c1e38;
+            color: white;
+            text-align: center;
+            padding: 27px;
+            margin-top: 25px;
+        }
+
+        footer a {
+            color: #ffd778;
+            margin: 8px;
+        }
+
+        
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 17px;
+            }
+
+            nav a {
+                padding: 7px 9px;
+                font-size: 13px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 7px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    
+
+    <header id="home">
+
+        <div>
+            <h1>🎓 DA College Student Portal</h1>
+            <p>Your Learning Journey Starts Here!</p>
+        </div>
+
+        <div class="profile">
+            👤 Student Profile
+        </div>
+
+    </header>
+
+    
+
+    <nav aria-label="Main navigation">
+
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#academics">Academics</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#feedback">Feedback</a>
+
+    </nav>
+
+   
+
+    <div class="container">
+
+       
+
+        <aside>
+
+            <h3>📚 Quick Navigation</h3>
+
+            <a href="#dashboard">🏠 My Dashboard</a>
+            <a href="#academics">📖 My Subjects</a>
+            <a href="#timetable">🕒 Class Timetable</a>
+            <a href="#announcements">📢 Notifications</a>
+            <a href="#resources">📂 Study Resources</a>
+            <a href="#feedback">✉️ Contact & Feedback</a>
+
+            <hr>
+
+            <br>
+
+            <h3>Student Information</h3>
+
+            <p><strong>Name:</strong> Dalisha Arora</p>
+            <p><strong>Roll No:</strong> 2610990052</p>
+            <p><strong>Course:</strong> B.Tech CSE</p>
+            <p><strong>Semester:</strong> 1st</p>
+
+            <br>
+
+            <a href="#contact" class="btn">Get Help</a>
+
+        </aside>
+
+      
+
+        <main>
+
+            
+
+            <section class="welcome">
+
+                <h2>Welcome Back, Student! 👋</h2>
+
+                <p>
+                    Welcome to your personalized college dashboard.
+                    Here you can access your academic details,
+                    check your timetable, view important announcements,
+                    and explore learning resources.
+                </p>
+
+                <a href="#academics" class="btn">
+                    View Academics
+                </a>
+
+                <a href="#timetable" class="btn green">
+                    View Timetable
+                </a>
+
+            </section>
+
+            
+
+            <section id="dashboard">
+
+                <h2>📊 Student Dashboard</h2>
+
+                <div class="dashboard">
+
+                    <div class="card">
+                        <strong>04</strong>
+                        <p>Total Subjects</p>
+                    </div>
+
+                    <div class="card">
+                        <strong>85%</strong>
+                        <p>Attendance</p>
+                    </div>
+
+                    <div class="card">
+                        <strong>04</strong>
+                        <p>Pending Assignments</p>
+                    </div>
+
+                    <div class="card">
+                        <strong>08</strong>
+                        <p>Completed Assignments</p>
+                    </div>
+
+                    <div class="card">
+                        <strong>03</strong>
+                        <p>Upcoming Exams</p>
+                    </div>
+
+                    <div class="card">
+                        <strong>05</strong>
+                        <p>New Notifications</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+           
+
+            <section id="academics">
+
+                <h2>📖 My Academic Details</h2>
+
+                <p>
+                    Below is a sample list of subjects enrolled
+                    in the current semester.
+                </p>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Subject Code</th>
+                            <th>Subject Name</th>
+                            <th>Credits</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>CS101</td>
+                            <td>Programming in C</td>
+                            <td>4</td>
+                            <td class="status">Active</td>
+                        </tr>
+
+                        <tr>
+                            <td>CS102</td>
+                            <td>HTML and Web Technology</td>
+                            <td>3</td>
+                            <td class="status">Active</td>
+                        </tr>
+
+                        <tr>
+                            <td>MA101</td>
+                            <td>Engineering Mathematics</td>
+                            <td>4</td>
+                            <td class="status">Active</td>
+                        </tr>
+
+                        <tr>
+                            <td>PH101</td>
+                            <td>Engineering Physics</td>
+                            <td>3</td>
+                            <td class="status">Active</td>
+                        </tr>
+
+                        <tr>
+                            <td>EC101</td>
+                            <td>Basic Electronics</td>
+                            <td>3</td>
+                            <td class="status">Active</td>
+                        </tr>
+
+                        <tr>
+                            <td>EN101</td>
+                            <td>Communication Skills</td>
+                            <td>2</td>
+                            <td class="status">Active</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <br>
+
+                <a href="#timetable" class="btn">
+                    Check Class Timetable
+                </a>
+
+            </section>
+
+         
+
+            <section id="timetable">
+
+                <h2>🕒 Weekly Class Timetable</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>9-10 AM</th>
+                            <th>10-11 AM</th>
+                            <th>11-12 PM</th>
+                            <th>12-1 PM</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Monday</td>
+                            <td>Mathematics</td>
+                            <td>Programming</td>
+                            <td>Physics</td>
+                            <td>Lab</td>
+                        </tr>
+
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Electronics</td>
+                            <td>Mathematics</td>
+                            <td>Web Technology</td>
+                            <td>English</td>
+                        </tr>
+
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Programming</td>
+                            <td>Physics</td>
+                            <td>Mathematics</td>
+                            <td>Lab</td>
+                        </tr>
+
+                        <tr>
+                            <td>Thursday</td>
+                            <td>Web Technology</td>
+                            <td>Electronics</td>
+                            <td>English</td>
+                            <td>Programming</td>
+                        </tr>
+
+                        <tr>
+                            <td>Friday</td>
+                            <td>Mathematics</td>
+                            <td>Physics</td>
+                            <td>Programming</td>
+                            <td>Library</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+          
+
+            <section id="announcements">
+
+                <h2>📢 Latest Announcements</h2>
+
+                <div class="announcement">
+
+                    <h3>📌 Internal Assessment</h3>
+
+                    <p>
+                        Internal assessment examinations will
+                        be conducted according to the academic schedule.
+                    </p>
+
+                    <small>Notice: Academic Department</small>
+
+                </div>
+
+                <div class="announcement">
+
+                    <h3>📌 Assignment Submission</h3>
+
+                    <p>
+                        Students are requested to complete and
+                        submit their pending assignments on time.
+                    </p>
+
+                    <small>Notice: Faculty Department</small>
+
+                </div>
+
+                <div class="announcement">
+
+                    <h3>📌 Technical Fest</h3>
+
+                    <p>
+                        Students are invited to participate in
+                        the upcoming college technical festival.
+                    </p>
+
+                    <small>Notice: Student Activity Cell</small>
+
+                </div>
+
+            </section>
+
+            <section id="feedback">
+
+                <h2>✉️ Student Feedback Form</h2>
+
+                <p>
+                    Share your suggestions and feedback
+                    to help us improve the student portal.
+                </p>
+
+                <form action="#" method="get">
+
+                    <label for="name">
+                        Student Name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="Enter your name"
+                           required>
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+
+                    <label for="subject">
+                        Feedback Subject
+                    </label>
+
+                    <select id="subject" name="subject" required>
+
+                        <option value="">Select an option</option>
+                        <option value="academics">Academics</option>
+                        <option value="timetable">Timetable</option>
+                        <option value="portal">Student Portal</option>
+                        <option value="other">Other</option>
+
+                    </select>
+
+                    <label for="message">
+                        Your Feedback
+                    </label>
+
+                    <textarea id="message"
+                              name="message"
+                              rows="5"
+                              placeholder="Write your feedback here..."
+                              required></textarea>
+
+                    <button type="submit" class="btn green">
+                        Submit Feedback
+                    </button>
+
+                    <button type="reset" class="btn orange">
+                        Reset Form
+                    </button>
+
+                </form>
+
+                <div class="feedback" role="status">
+                    <strong>Thank You!</strong>
+                    Your feedback is valuable to us.
+                </div>
+
+            </section>
+
+            
+
+            <section id="contact">
+
+                <h2>☎️ Help and Support</h2>
+
+                <h3>Student Support Department</h3>
+
+                <p>
+                    For academic queries, technical problems,
+                    or general assistance, contact the college
+                    support department.
+                </p>
+
+                <p><strong>Email:</strong> aroradalisha12@example.com</p>
+
+                <p><strong>Phone:</strong> +91-7719460818</p>
+
+                <p><strong>Working Hours:</strong>
+                    Monday to Friday, 9 AM to 4 PM
+                </p>
+
+                <a href="mailto:support@example.com" class="btn">
+                    Email Support
+                </a>
+
+                <a href="#home" class="btn green">
+                    Back to Top ↑
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <footer>
+
+        <h3 style="color:white;">
+            DA College Student Portal
+        </h3>
+
+        <p>Connecting Students, Teachers and Education.</p>
+
+        <p>
+            <a href="#home">Home</a>
+            <a href="#academics">Academics</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#contact">Contact</a>
+        </p>
+
+        <p>
+            &copy; 2026 DA College.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
